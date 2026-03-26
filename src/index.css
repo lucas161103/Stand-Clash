@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 12% 6%;
+    --foreground: 45 20% 90%;
+
+    --card: 240 10% 10%;
+    --card-foreground: 45 20% 90%;
+
+    --popover: 240 10% 10%;
+    --popover-foreground: 45 20% 90%;
+
+    --primary: 280 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 80% 55%;
+    --secondary-foreground: 240 12% 6%;
+
+    --muted: 240 8% 16%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 280 60% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 8% 20%;
+    --input: 240 8% 20%;
+    --ring: 280 70% 55%;
+
+    --radius: 0.25rem;
+
+    /* Game-specific tokens */
+    --hp-bar: 0 72% 50%;
+    --hp-bar-bg: 0 30% 20%;
+    --energy-bar: 210 80% 55%;
+    --energy-bar-bg: 210 30% 20%;
+    --xp-bar: 120 60% 45%;
+    --gold: 45 90% 55%;
+    --legendary: 280 80% 60%;
+    --epic: 260 60% 50%;
+    --rare: 210 70% 55%;
+    --common: 240 5% 55%;
+
+    --font-pixel: 'Press Start 2P', monospace;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --sidebar-background: 240 12% 8%;
+    --sidebar-foreground: 45 20% 90%;
+    --sidebar-primary: 280 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 8% 16%;
+    --sidebar-accent-foreground: 45 20% 90%;
+    --sidebar-border: 240 8% 20%;
+    --sidebar-ring: 280 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-mono);
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .game-container {
+    @apply w-full h-screen relative;
+  }
+
+  .hud-overlay {
+    @apply absolute top-0 left-0 w-full pointer-events-none z-10;
+    font-family: var(--font-pixel);
+  }
+
+  .hud-panel {
+    @apply bg-card/90 border border-border backdrop-blur-sm rounded-sm p-2;
+    pointer-events: auto;
+  }
+
+  .bar-container {
+    @apply w-full h-4 rounded-sm overflow-hidden relative;
+  }
+
+  .bar-fill {
+    @apply h-full transition-all duration-300 ease-out;
+  }
+
+  .skill-button {
+    @apply hud-panel flex flex-col items-center justify-center gap-1 cursor-pointer 
+           hover:border-primary transition-colors relative;
+    min-width: 56px;
+    min-height: 56px;
+  }
+
+  .skill-button.on-cooldown {
+    @apply opacity-60 cursor-not-allowed;
+  }
+
+  .cooldown-overlay {
+    @apply absolute inset-0 bg-background/60 flex items-center justify-center;
+    font-family: var(--font-pixel);
+  }
+
+  .damage-text {
+    font-family: var(--font-pixel);
+    @apply text-destructive font-bold;
+    text-shadow: 1px 1px 0 hsl(var(--background));
+  }
+}
